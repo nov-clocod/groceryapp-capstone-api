@@ -67,7 +67,7 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
     @Override
     public Category create(Category category) {
         String insertDataQuery = """
-                INSERT INTO categories (CategoryName, Description)
+                INSERT INTO categories (Name, Description)
                 VALUES (?, ?)
                 """;
 
@@ -103,14 +103,15 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
     public void update(int categoryId, Category category) {
         String updateDataQuery = """
                 UPDATE categories
-                SET CategoryName = ?
-                WHERE CategoryID = ?
+                SET Name = ?, Description = ?
+                WHERE Category_ID = ?
                 """;
 
         try (Connection connection = getConnection();
              PreparedStatement updateStatement = connection.prepareStatement(updateDataQuery)) {
             updateStatement.setString(1, category.getName());
-            updateStatement.setInt(2, categoryId);
+            updateStatement.setString(2, category.getDescription());
+            updateStatement.setInt(3, categoryId);
             updateStatement.executeUpdate();
         } catch (SQLException ex) {
             System.out.println("Error occurred");
@@ -122,7 +123,7 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
     public void delete(int categoryId) {
         String deleteDataQuery = """
                 DELETE FROM categories
-                WHERE CategoryID = ?
+                WHERE Category_ID = ?
                 """;
 
         try (Connection connection = getConnection();
