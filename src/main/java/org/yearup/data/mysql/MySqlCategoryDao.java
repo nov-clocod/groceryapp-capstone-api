@@ -79,7 +79,7 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
             int affectedRows = insertStatement.executeUpdate();
 
             if (affectedRows == 0) {
-                throw new SQLException("Creating Product failed, no rows affected.");
+                throw new SQLException("Creating category failed, no rows affected.");
             }
 
             if (affectedRows > 0) {
@@ -88,7 +88,7 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
                         int generatedID = generatedKeys.getInt(1);
                         category.setCategoryId(generatedID);
                     } else {
-                        throw new SQLException("Creating Product failed, no ID obtained.");
+                        throw new SQLException("Creating category failed, no ID obtained.");
                     }
                 }
             }

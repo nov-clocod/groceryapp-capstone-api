@@ -1,0 +1,78 @@
+package org.yearup.data.mysql;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.yearup.data.ShoppingCartDao;
+import org.yearup.models.Product;
+import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
+
+import javax.sql.DataSource;
+import java.math.BigDecimal;
+import java.sql.*;
+
+@Component
+public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDao {
+
+    @Autowired
+    public MySqlShoppingCartDao(DataSource dataSource) {
+        super(dataSource);
+    }
+
+    @Override
+    public ShoppingCart getCartByUserID(int userID) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+
+        String getQuery = """
+                SELECT *
+                FROM shopping_cart as sc
+                INNER JOIN products as p ON sc.Product_ID = p.Product_ID
+                WHERE User_ID = ?
+                """;
+
+        try (Connection connection = getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(getQuery)
+             ) {
+            preparedStatement.setInt(1, userID);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+                    int productID = resultSet.getInt("Product_ID");
+                    String productName = resultSet.getString("Name");
+                    BigDecimal productPrice = resultSet.getBigDecimal("Price");
+                    int productCategoryID = resultSet.getInt("Category_ID");
+                    String productDescription = resultSet.getString("Description");
+                    String productSubCategory = resultSet.getString("Subcategory");
+                    int productStock = resultSet.getInt("Stock");
+                    boolean isFeatured = resultSet.getBoolean("Featured");
+                    String productImageUrl = resultSet.getString("Image_Url");
+
+                    Product shoppingCartProduct = new Product(productID, productName, productPrice, productCategoryID, productDescription, productSubCategory, productStock, isFeatured, productImageUrl);
+                    shoppingCartItem.setProduct(shoppingCartProduct);
+                    shoppingCart.add(shoppingCartItem);
+                }
+            }
+            return shoppingCart;
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+        return null;
+    }
+
+    @Override
+    public ShoppingCart insertCart(int userID, int productID) {
+        return null;
+    }
+
+    @Override
+    public void updateCart(int productID, ShoppingCartItem shoppingCartItem) {
+
+    }
+
+    @Override
+    public void deleteCart(int userID) {
+
+    }
+
+}
