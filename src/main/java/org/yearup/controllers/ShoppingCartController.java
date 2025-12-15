@@ -46,12 +46,12 @@ public class ShoppingCartController {
 
     @PostMapping("products/{productID}")
     @ResponseStatus(HttpStatus.CREATED)
-    public ShoppingCart insertCart(Principal principal, @PathVariable int productID) {
+    public ShoppingCart insertCartItem(Principal principal, @PathVariable int productID) {
         String userName = principal.getName();
         User user = userDao.getByUserName(userName);
         int userID = user.getId();
 
-        return shoppingCartDao.insertCart(userID, productID);
+        return shoppingCartDao.insertCartItem(userID, productID);
     }
 
 }

@@ -46,9 +46,11 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
                     int productStock = resultSet.getInt("Stock");
                     boolean isFeatured = resultSet.getBoolean("Featured");
                     String productImageUrl = resultSet.getString("Image_Url");
+                    int productQuantity = resultSet.getInt("Quantity");
 
                     Product shoppingCartProduct = new Product(productID, productName, productPrice, productCategoryID, productDescription, productSubCategory, productStock, isFeatured, productImageUrl);
                     shoppingCartItem.setProduct(shoppingCartProduct);
+                    shoppingCartItem.setQuantity(productQuantity);
                     shoppingCart.add(shoppingCartItem);
                 }
             }
@@ -61,8 +63,30 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
     }
 
     @Override
-    public ShoppingCart insertCart(int userID, int productID) {
-        return null;
+    public ShoppingCart insertCartItem(int userID, int productID) {
+
+        String insertDataQuery = """
+                INSERT INTO shopping_cart (User_ID, Product_ID)
+                VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE Quantity = Quantity + 1
+                """;
+
+        try (Connection connection = getConnection();
+             PreparedStatement insertStatement = connection.prepareStatement(insertDataQuery)) {
+            insertStatement.setInt(1, userID);
+            insertStatement.setInt(2, productID);
+
+            int affectedRows = insertStatement.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException("Adding shopping cart item failed, no rows affected.");
+            }
+
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+        return getCartByUserID(userID);
     }
 
     @Override
@@ -71,7 +95,7 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
     }
 
     @Override
-    public void deleteCart(int userID) {
+    public void emptyCart(int userID) {
 
     }
 
