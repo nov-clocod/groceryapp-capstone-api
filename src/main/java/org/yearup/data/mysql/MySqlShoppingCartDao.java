@@ -96,7 +96,18 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
 
     @Override
     public void emptyCart(int userID) {
+        String deleteDataQuery = """
+                DELETE FROM shopping_cart
+                WHERE User_ID = ?
+                """;
 
+        try (Connection connection = getConnection();
+             PreparedStatement deleteStatement = connection.prepareStatement(deleteDataQuery)) {
+            deleteStatement.setInt(1, userID);
+            deleteStatement.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
     }
-
 }

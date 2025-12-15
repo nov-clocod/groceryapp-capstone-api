@@ -54,4 +54,13 @@ public class ShoppingCartController {
         return shoppingCartDao.insertCartItem(userID, productID);
     }
 
+    @DeleteMapping()
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCart(Principal principal) {
+        String userName = principal.getName();
+        User user = userDao.getByUserName(userName);
+        int userID = user.getId();
+
+        shoppingCartDao.emptyCart(userID);
+    }
 }
