@@ -9,6 +9,7 @@ import org.yearup.data.ProductDao;
 import org.yearup.data.ShoppingCartDao;
 import org.yearup.data.UserDao;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 
 import java.security.Principal;
@@ -52,6 +53,15 @@ public class ShoppingCartController {
         int userID = user.getId();
 
         return shoppingCartDao.insertCartItem(userID, productID);
+    }
+
+    @PutMapping("products/{productID}")
+    public ShoppingCart updateCartItem(Principal principal, @PathVariable int productID, @RequestBody ShoppingCartItem shoppingCartItem) {
+        String userName = principal.getName();
+        User user = userDao.getByUserName(userName);
+        int userID = user.getId();
+
+        return shoppingCartDao.updateCart(userID, productID, shoppingCartItem);
     }
 
     @DeleteMapping()

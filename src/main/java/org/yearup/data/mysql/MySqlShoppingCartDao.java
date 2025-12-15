@@ -90,8 +90,23 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
     }
 
     @Override
-    public void updateCart(int productID, ShoppingCartItem shoppingCartItem) {
+    public void updateCart(int userID, int productID, ShoppingCartItem shoppingCartItem) {
+        String updateItemQuery = """
+                UPDATE shopping_cart
+                SET Quantity = ?
+                WHERE User_ID = ? AND Product_ID = ?
+                """;
 
+        try (Connection connection = getConnection();
+             PreparedStatement updateStatement = connection.prepareStatement(updateItemQuery)) {
+            updateStatement.setInt(1, shoppingCartItem.getQuantity());
+            updateStatement.setInt(2, userID);
+            updateStatement.setInt(3, productID);
+            updateStatement.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
     }
 
     @Override

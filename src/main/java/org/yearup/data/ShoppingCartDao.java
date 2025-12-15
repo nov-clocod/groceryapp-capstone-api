@@ -9,7 +9,7 @@ public interface ShoppingCartDao {
 
     ShoppingCart insertCartItem(int userID, int productID);
 
-    void updateCart(int productID, ShoppingCartItem shoppingCartItem);
+    ShoppingCart updateCart(int userID, int productID, ShoppingCartItem shoppingCartItem);
 
     void emptyCart(int userID);
 }
