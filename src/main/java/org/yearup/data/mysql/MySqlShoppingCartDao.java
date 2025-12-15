@@ -90,7 +90,7 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
     }
 
     @Override
-    public void updateCart(int userID, int productID, ShoppingCartItem shoppingCartItem) {
+    public ShoppingCart updateCart(int userID, int productID, ShoppingCartItem shoppingCartItem) {
         String updateItemQuery = """
                 UPDATE shopping_cart
                 SET Quantity = ?
@@ -107,6 +107,7 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
             System.out.println("Error occurred");
             System.out.println(ex.getErrorCode());
         }
+        return getCartByUserID(userID);
     }
 
     @Override
