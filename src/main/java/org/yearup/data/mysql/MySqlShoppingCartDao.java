@@ -14,7 +14,6 @@ import java.sql.*;
 @Component
 public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDao {
 
-    @Autowired
     public MySqlShoppingCartDao(DataSource dataSource) {
         super(dataSource);
     }
@@ -54,12 +53,11 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
                     shoppingCart.add(shoppingCartItem);
                 }
             }
-            return shoppingCart;
         } catch (SQLException ex) {
             System.out.println("Error occurred");
             System.out.println(ex.getErrorCode());
         }
-        return null;
+        return shoppingCart;
     }
 
     @Override

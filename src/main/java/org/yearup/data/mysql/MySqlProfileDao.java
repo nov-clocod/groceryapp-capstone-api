@@ -8,21 +8,19 @@ import javax.sql.DataSource;
 import java.sql.*;
 
 @Component
-public class MySqlProfileDao extends MySqlDaoBase implements ProfileDao
-{
+public class MySqlProfileDao extends MySqlDaoBase implements ProfileDao {
+
     public MySqlProfileDao(DataSource dataSource)
     {
         super(dataSource);
     }
 
     @Override
-    public Profile create(Profile profile)
-    {
+    public Profile create(Profile profile) {
         String sql = "INSERT INTO profiles (user_id, first_name, last_name, phone, email, address, city, state, zip) " +
                 " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try(Connection connection = getConnection())
-        {
+        try(Connection connection = getConnection()) {
             PreparedStatement ps = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
             ps.setInt(1, profile.getUserId());
             ps.setString(2, profile.getFirstName());
@@ -38,10 +36,48 @@ public class MySqlProfileDao extends MySqlDaoBase implements ProfileDao
 
             return profile;
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public Profile getByUserID(int userID) {
+        Profile profile = null;
+
+        String getQuery = """
+                SELECT *
+                FROM profiles
+                WHERE User_ID = ?
+                """;
+        try (Connection connection = getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(getQuery)
+        ) {
+            preparedStatement.setInt(1, userID);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    String firstName = resultSet.getString("First_Name");
+                    String lastName = resultSet.getString("Last_Name");
+                    String phoneNumber = resultSet.getString("Phone");
+                    String email = resultSet.getString("Email");
+                    String address = resultSet.getString("Address");
+                    String city = resultSet.getString("City");
+                    String state = resultSet.getString("State");
+                    String zip = resultSet.getString("ZIP");
+
+                    profile = new Profile(userID, firstName, lastName, phoneNumber, email, address, city, state, zip);
+                }
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+        return profile;
+    }
+
+    @Override
+    public void updateProfile(int userID) {
+
     }
 
 }
