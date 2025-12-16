@@ -8,6 +8,6 @@ public interface ProfileDao {
 
     Profile getByUserID(int userID);
 
-    void updateProfile(int userID);
+    Profile updateProfile(int userID, Profile profile);
 
 }

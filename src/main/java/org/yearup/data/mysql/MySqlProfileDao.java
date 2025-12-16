@@ -76,8 +76,30 @@ public class MySqlProfileDao extends MySqlDaoBase implements ProfileDao {
     }
 
     @Override
-    public void updateProfile(int userID) {
+    public Profile updateProfile(int userID, Profile profile) {
+        String updateQuery = """
+                UPDATE profiles
+                SET First_Name = ?, Last_Name = ?, Phone = ?, Email = ?, Address = ?, City = ?, State = ?, ZIP = ?
+                WHERE User_ID = ?
+                """;
 
+        try (Connection connection = getConnection();
+             PreparedStatement updateStatement = connection.prepareStatement(updateQuery)) {
+            updateStatement.setString(1, profile.getFirstName());
+            updateStatement.setString(2, profile.getLastName());
+            updateStatement.setString(3, profile.getPhone());
+            updateStatement.setString(4, profile.getEmail());
+            updateStatement.setString(5, profile.getAddress());
+            updateStatement.setString(6, profile.getCity());
+            updateStatement.setString(7, profile.getState());
+            updateStatement.setString(8, profile.getZip());
+            updateStatement.setInt(9, userID);
+            updateStatement.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+        return getByUserID(userID);
     }
 
 }
