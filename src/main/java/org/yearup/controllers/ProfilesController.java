@@ -35,8 +35,7 @@ public class ProfilesController {
             int userID = user.getId();
 
             return profileDao.getByUserID(userID);
-        }
-        catch(Exception e) {
+        } catch(Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
     }
@@ -49,8 +48,7 @@ public class ProfilesController {
             int userID = user.getId();
 
             return profileDao.updateProfile(userID, profile);
-        }
-        catch(Exception e) {
+        } catch(Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
     }

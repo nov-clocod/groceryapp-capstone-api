@@ -39,8 +39,7 @@ public class ShoppingCartController {
             int userID = user.getId();
 
             return shoppingCartDao.getCartByUserID(userID);
-        }
-        catch(Exception e) {
+        } catch(Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
     }
@@ -48,29 +47,41 @@ public class ShoppingCartController {
     @PostMapping("products/{productID}")
     @ResponseStatus(HttpStatus.CREATED)
     public ShoppingCart insertCartItem(Principal principal, @PathVariable int productID) {
-        String userName = principal.getName();
-        User user = userDao.getByUserName(userName);
-        int userID = user.getId();
+        try {
+            String userName = principal.getName();
+            User user = userDao.getByUserName(userName);
+            int userID = user.getId();
 
-        return shoppingCartDao.insertCartItem(userID, productID);
+            return shoppingCartDao.insertCartItem(userID, productID);
+        } catch(Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @PutMapping("products/{productID}")
     public ShoppingCart updateCartItem(Principal principal, @PathVariable int productID, @RequestBody ShoppingCartItem shoppingCartItem) {
-        String userName = principal.getName();
-        User user = userDao.getByUserName(userName);
-        int userID = user.getId();
+        try {
+            String userName = principal.getName();
+            User user = userDao.getByUserName(userName);
+            int userID = user.getId();
 
-        return shoppingCartDao.updateCart(userID, productID, shoppingCartItem);
+            return shoppingCartDao.updateCart(userID, productID, shoppingCartItem);
+        } catch(Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @DeleteMapping()
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCart(Principal principal) {
-        String userName = principal.getName();
-        User user = userDao.getByUserName(userName);
-        int userID = user.getId();
+        try {
+            String userName = principal.getName();
+            User user = userDao.getByUserName(userName);
+            int userID = user.getId();
 
-        shoppingCartDao.emptyCart(userID);
+            shoppingCartDao.emptyCart(userID);
+        } catch(Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 }

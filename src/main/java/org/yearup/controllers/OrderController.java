@@ -52,8 +52,7 @@ public class OrderController {
             shoppingCartDao.emptyCart(userID);
 
             return order;
-        }
-        catch(Exception e) {
+        } catch(Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
     }

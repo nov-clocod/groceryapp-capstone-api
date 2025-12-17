@@ -28,7 +28,11 @@ public class CategoriesController {
     @PreAuthorize("permitAll()")
     @GetMapping
     public List<Category> getAll() {
-        return categoryDao.getAllCategories();
+        try {
+            return categoryDao.getAllCategories();
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @PreAuthorize("permitAll()")
@@ -36,36 +40,56 @@ public class CategoriesController {
     public Category getById(@PathVariable int id) {
         Category category = categoryDao.getById(id);
 
-        if (category != null) {
-            return category;
-        } else {
+        if (category == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            return category;
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
     }
 
     @PreAuthorize("permitAll()")
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId) {
-        return productDao.listByCategoryId(categoryId);
+        try {
+            return productDao.listByCategoryId(categoryId);
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     @ResponseStatus(value = HttpStatus.CREATED)
     @PostMapping
     public Category addCategory(@RequestBody Category category) {
-        return categoryDao.create(category);
+        try {
+            return categoryDao.create(category);
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     @PutMapping("/{id}")
     public void updateCategory(@PathVariable int id, @RequestBody Category category) {
-        categoryDao.update(id, category);
+        try {
+            categoryDao.update(id, category);
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     @ResponseStatus(value = HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteCategory(@PathVariable int id) {
-        categoryDao.delete(id);
+        try {
+            categoryDao.delete(id);
+        } catch(Exception ex) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
+        }
     }
 }
