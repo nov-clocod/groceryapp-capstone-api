@@ -41,8 +41,6 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
 
     @Override
     public Category getById(int categoryId) {
-        Category category = null;
-
         String getByIDQuery = """
                 SELECT *
                 FROM categories
@@ -61,7 +59,7 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
             System.out.println("Error occurred");
             System.out.println(ex.getErrorCode());
         }
-        return category;
+        return null;
     }
 
     @Override
