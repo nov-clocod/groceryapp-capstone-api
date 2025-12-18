@@ -15,6 +15,9 @@ import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * REST controller processing order request for authenticated users
+ */
 @RestController
 @PreAuthorize("isAuthenticated()")
 @RequestMapping("/orders")
@@ -34,6 +37,12 @@ public class OrderController {
         this.profileDao = profileDao;
     }
 
+    /**
+     * Post request combined with business logic to add current user's order to database,
+     * add each shopping cart items to database, and clear the shopping cart
+     * @param principal current authenticated user
+     * @return full Order object
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Order createNewOrder(Principal principal) {

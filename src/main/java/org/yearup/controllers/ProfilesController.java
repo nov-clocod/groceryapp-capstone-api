@@ -12,6 +12,10 @@ import org.yearup.models.User;
 
 import java.security.Principal;
 
+/**
+ * REST controller for authenticated user to manage their profiles
+ * Principal object is used to get the current authenticated user
+ */
 @RestController
 @PreAuthorize("isAuthenticated()")
 @RequestMapping("/profile")

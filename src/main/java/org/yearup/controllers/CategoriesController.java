@@ -12,6 +12,10 @@ import org.yearup.models.Product;
 
 import java.util.List;
 
+/**
+ * REST controller for processing categories requests
+ * Only authorized users are able to add, update, and delete categories
+ */
 @RestController
 @RequestMapping("/categories")
 @CrossOrigin

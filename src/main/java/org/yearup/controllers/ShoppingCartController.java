@@ -14,6 +14,10 @@ import org.yearup.models.User;
 
 import java.security.Principal;
 
+/**
+ * REST controller for authenticated users to manage their shopping cart operations
+ * Principal object is used to get the current authenticated user
+ */
 @RestController
 @PreAuthorize("isAuthenticated()")
 @RequestMapping("/cart")

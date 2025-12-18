@@ -11,6 +11,10 @@ import org.yearup.data.ProductDao;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * REST controller to manage product operations
+ * Only authorized users are able to add, update, and delete products
+ */
 @RestController
 @RequestMapping("products")
 @CrossOrigin
@@ -24,6 +28,15 @@ public class ProductsController
         this.productDao = productDao;
     }
 
+    /**
+     * Performs a search in the products in database given the parameters
+     * passed into the method
+     * @param categoryId category ID of the product
+     * @param minPrice lower end of the price range
+     * @param maxPrice higher end of the price range
+     * @param subCategory subcategory of the product
+     * @return a list of products within parameters criteria
+     */
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
