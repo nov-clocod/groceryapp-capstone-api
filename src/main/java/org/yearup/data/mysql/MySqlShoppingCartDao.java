@@ -123,7 +123,7 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
     }
 
     @Override
-    public void emptyCart(int userID) {
+    public ShoppingCart emptyCart(int userID) {
         String deleteDataQuery = """
                 DELETE FROM shopping_cart
                 WHERE User_ID = ?
@@ -137,5 +137,6 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
             System.out.println("Error occurred");
             System.out.println(ex.getErrorCode());
         }
+        return getCartByUserID(userID);
     }
 }

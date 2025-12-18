@@ -11,5 +11,5 @@ public interface ShoppingCartDao {
 
     ShoppingCart updateCart(int userID, int productID, ShoppingCartItem shoppingCartItem);
 
-    void emptyCart(int userID);
+    ShoppingCart emptyCart(int userID);
 }

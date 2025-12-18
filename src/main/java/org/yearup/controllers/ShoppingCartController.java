@@ -76,14 +76,13 @@ public class ShoppingCartController {
     }
 
     @DeleteMapping()
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteCart(Principal principal) {
+    public ShoppingCart deleteCart(Principal principal) {
         try {
             String userName = principal.getName();
             User user = userDao.getByUserName(userName);
             int userID = user.getId();
 
-            shoppingCartDao.emptyCart(userID);
+            return shoppingCartDao.emptyCart(userID);
         } catch(Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Oops... our bad.");
         }
