@@ -54,31 +54,38 @@ public class MySqlOrderDao extends MySqlDaoBase implements OrderDAO {
         return order;
     }
 
-    public void insertOrderItems(int orderID, ShoppingCart shoppingCart) {
+    public OrderLineItem insertOrderItems(OrderLineItem orderLineItem) {
         String insertDataQuery = """
                 INSERT INTO order_line_items (Order_ID, Product_ID, Sales_Price, Quantity, Discount)
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
         try (Connection connection = getConnection();
-             PreparedStatement insertStatement = connection.prepareStatement(insertDataQuery)) {
+             PreparedStatement insertStatement = connection.prepareStatement(insertDataQuery, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
-            for (ShoppingCartItem shoppingCartItem : shoppingCart.getItems().values()) {
-                insertStatement.setInt(1, orderID);
-                insertStatement.setInt(2, shoppingCartItem.getProductId());
-                insertStatement.setBigDecimal(3, shoppingCartItem.getLineTotal());
-                insertStatement.setInt(4, shoppingCartItem.getQuantity());
-                insertStatement.setBigDecimal(5, shoppingCartItem.getDiscountPercent());
+            insertStatement.setInt(1, orderLineItem.getOrderID());
+            insertStatement.setInt(2, orderLineItem.getProductID());
+            insertStatement.setBigDecimal(3, orderLineItem.getSalesPrice());
+            insertStatement.setInt(4, orderLineItem.getQuantity());
+            insertStatement.setBigDecimal(5, orderLineItem.getDiscount());
 
-                int affectedRows = insertStatement.executeUpdate();
+            int affectedRows = insertStatement.executeUpdate();
 
-                if (affectedRows == 0) {
-                    throw new SQLException("Creating order line item failed, no rows affected.");
+            if (affectedRows == 0) {
+                throw new SQLException("Creating order line item failed, no rows affected.");
+            } else {
+                ResultSet generatedKeys = insertStatement.getGeneratedKeys();
+
+                if (generatedKeys.next()) {
+                    int orderLineID = generatedKeys.getInt(1);
+                    orderLineItem.setOrderLineItemID(orderLineID);
+                    return orderLineItem;
                 }
             }
         } catch (SQLException ex) {
             System.out.println("Error occurred");
             System.out.println(ex.getErrorCode());
         }
+        return null;
     }
 }

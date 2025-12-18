@@ -1,12 +1,34 @@
 package org.yearup.models;
 
+import java.math.BigDecimal;
+
 public class OrderLineItem {
     private int orderLineItemID;
     private int orderID;
     private int productID;
-    private double salesPrice;
+    private BigDecimal salesPrice;
     private int quantity;
-    private double discount;
+    private BigDecimal discount;
+
+    public OrderLineItem() {
+    }
+
+    public OrderLineItem(int orderID, int productID, BigDecimal salesPrice, int quantity, BigDecimal discount) {
+        this.orderID = orderID;
+        this.productID = productID;
+        this.salesPrice = salesPrice;
+        this.quantity = quantity;
+        this.discount = discount;
+    }
+
+    public OrderLineItem(int orderLineItemID, int orderID, int productID, BigDecimal salesPrice, int quantity, BigDecimal discount) {
+        this.orderLineItemID = orderLineItemID;
+        this.orderID = orderID;
+        this.productID = productID;
+        this.salesPrice = salesPrice;
+        this.quantity = quantity;
+        this.discount = discount;
+    }
 
     public int getOrderLineItemID() {
         return orderLineItemID;
@@ -32,11 +54,11 @@ public class OrderLineItem {
         this.productID = productID;
     }
 
-    public double getSalesPrice() {
+    public BigDecimal getSalesPrice() {
         return salesPrice;
     }
 
-    public void setSalesPrice(double salesPrice) {
+    public void setSalesPrice(BigDecimal salesPrice) {
         this.salesPrice = salesPrice;
     }
 
@@ -48,11 +70,11 @@ public class OrderLineItem {
         this.quantity = quantity;
     }
 
-    public double getDiscount() {
+    public BigDecimal getDiscount() {
         return discount;
     }
 
-    public void setDiscount(double discount) {
+    public void setDiscount(BigDecimal discount) {
         this.discount = discount;
     }
 }

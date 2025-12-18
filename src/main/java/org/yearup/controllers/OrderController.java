@@ -9,12 +9,11 @@ import org.yearup.data.OrderDAO;
 import org.yearup.data.ProfileDao;
 import org.yearup.data.ShoppingCartDao;
 import org.yearup.data.UserDao;
-import org.yearup.models.Order;
-import org.yearup.models.Profile;
-import org.yearup.models.ShoppingCart;
-import org.yearup.models.User;
+import org.yearup.models.*;
 
 import java.security.Principal;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @PreAuthorize("isAuthenticated()")
@@ -39,6 +38,8 @@ public class OrderController {
     @ResponseStatus(HttpStatus.CREATED)
     public Order createNewOrder(Principal principal) {
         try {
+            List<OrderLineItem> allOrderItems = new ArrayList<>();
+
             String userName = principal.getName();
             User user = userDao.getByUserName(userName);
             int userID = user.getId();
@@ -48,7 +49,12 @@ public class OrderController {
             Order order = orderDAO.addOrder(new Order(profile.getUserId(), profile.getAddress(), profile.getCity(), profile.getState(), profile.getZip()));
 
             ShoppingCart shoppingCart = shoppingCartDao.getCartByUserID(userID);
-            orderDAO.insertOrderItems(order.getOrderId(), shoppingCart);
+
+            for (ShoppingCartItem shoppingCartItem : shoppingCart.getItems().values()) {
+                OrderLineItem orderLineItem = orderDAO.insertOrderItems(new OrderLineItem(order.getOrderId(), shoppingCartItem.getProductId(), shoppingCartItem.getLineTotal(), shoppingCartItem.getQuantity(), shoppingCartItem.getDiscountPercent()));
+                allOrderItems.add(orderLineItem);
+            }
+
             shoppingCartDao.emptyCart(userID);
 
             return order;
