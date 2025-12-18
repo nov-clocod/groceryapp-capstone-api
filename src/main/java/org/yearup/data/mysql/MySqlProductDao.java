@@ -10,6 +10,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Product DAO (Data Access Object) class manages all data access to products table in database
+ */
 @Component
 public class MySqlProductDao extends MySqlDaoBase implements ProductDao
 {
@@ -18,6 +21,14 @@ public class MySqlProductDao extends MySqlDaoBase implements ProductDao
         super(dataSource);
     }
 
+    /**
+     * Performs a query on the products table based on parameters given
+     * @param categoryId the category ID
+     * @param minPrice the lower end of price
+     * @param maxPrice the higher end of price
+     * @param subCategory the subcategory of product
+     * @return a list of products matching the parameters criteria
+     */
     @Override
     public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
     {

@@ -9,6 +9,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Category DAO (Data Access Object) class manages all data access to categories table in database
+ */
 @Component
 public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
 
@@ -62,6 +65,11 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
         return null;
     }
 
+    /**
+     * Inserts a category into database
+     * @param category the category object
+     * @return full category object
+     */
     @Override
     public Category create(Category category) {
         String insertDataQuery = """
@@ -97,6 +105,11 @@ public class MySqlCategoryDao extends MySqlDaoBase implements CategoryDao {
         return category;
     }
 
+    /**
+     * Updates a category in database
+     * @param categoryId the category ID
+     * @param category the category object
+     */
     @Override
     public void update(int categoryId, Category category) {
         String updateDataQuery = """

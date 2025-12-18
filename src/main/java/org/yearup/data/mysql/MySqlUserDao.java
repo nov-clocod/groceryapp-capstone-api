@@ -11,6 +11,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * User DAO (Data Access Object) class manages all data access to users table in database
+ */
 @Component
 public class MySqlUserDao extends MySqlDaoBase implements UserDao
 {

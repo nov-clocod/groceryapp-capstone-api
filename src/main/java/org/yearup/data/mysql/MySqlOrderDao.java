@@ -8,6 +8,9 @@ import javax.sql.DataSource;
 import java.sql.*;
 import java.time.LocalDateTime;
 
+/**
+ * Order DAO (Data Access Object) class manages all data access to orders table in database
+ */
 @Component
 public class MySqlOrderDao extends MySqlDaoBase implements OrderDAO {
 

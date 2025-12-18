@@ -7,6 +7,9 @@ import org.yearup.data.ProfileDao;
 import javax.sql.DataSource;
 import java.sql.*;
 
+/**
+ * Profile DAO (Data Access Object) class manages all data access to profiles table in database
+ */
 @Component
 public class MySqlProfileDao extends MySqlDaoBase implements ProfileDao {
 

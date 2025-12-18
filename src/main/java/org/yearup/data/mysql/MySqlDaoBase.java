@@ -4,6 +4,9 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+/**
+ * Abstract class for other DAO (Data Access Object) classes to use datasource connection
+ */
 public abstract class MySqlDaoBase
 {
     private DataSource dataSource;

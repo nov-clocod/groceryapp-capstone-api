@@ -10,6 +10,9 @@ import javax.sql.DataSource;
 import java.math.BigDecimal;
 import java.sql.*;
 
+/**
+ * Shopping cart DAO (Data Access Object) class manages all data access to shopping_cart table in database
+ */
 @Component
 public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDao {
 
@@ -17,6 +20,11 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
         super(dataSource);
     }
 
+    /**
+     * Queries the shopping_cart and products table for product information
+     * @param userID the user ID
+     * @return full shopping cart object for a certain user
+     */
     @Override
     public ShoppingCart getCartByUserID(int userID) {
         ShoppingCart shoppingCart = new ShoppingCart();
@@ -59,6 +67,13 @@ public class MySqlShoppingCartDao extends MySqlDaoBase implements ShoppingCartDa
         return shoppingCart;
     }
 
+    /**
+     * Inserts a product to user's shopping cart
+     * If the product already exists in user's cart, the quantity would increase by 1 instead
+     * @param userID the user ID
+     * @param productID the product ID
+     * @return full updated shopping cart object
+     */
     @Override
     public ShoppingCart insertCartItem(int userID, int productID) {
 
