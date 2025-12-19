@@ -12,8 +12,6 @@ import org.yearup.data.UserDao;
 import org.yearup.models.*;
 
 import java.security.Principal;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * REST controller processing order request for authenticated users
@@ -47,7 +45,6 @@ public class OrderController {
     @ResponseStatus(HttpStatus.CREATED)
     public Order createNewOrder(Principal principal) {
         try {
-            List<OrderLineItem> allOrderItems = new ArrayList<>();
 
             String userName = principal.getName();
             User user = userDao.getByUserName(userName);
@@ -61,7 +58,6 @@ public class OrderController {
 
             for (ShoppingCartItem shoppingCartItem : shoppingCart.getItems().values()) {
                 OrderLineItem orderLineItem = orderDAO.insertOrderItems(new OrderLineItem(order.getOrderId(), shoppingCartItem.getProductId(), shoppingCartItem.getLineTotal(), shoppingCartItem.getQuantity(), shoppingCartItem.getDiscountPercent()));
-                allOrderItems.add(orderLineItem);
             }
 
             shoppingCartDao.emptyCart(userID);
