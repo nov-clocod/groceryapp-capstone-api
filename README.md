@@ -65,6 +65,4 @@ Follow these steps to get your application running within IntelliJ IDEA:
 
 ## Thanks
 
-Express gratitude towards those who provided help, guidance, or resources:
-
 - Special thanks to **Raymond** for all the guidance throughout Java bootcamp.
